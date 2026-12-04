@@ -31,4 +31,4 @@ Proyek **Project-Based Learning (PBL) Disain Web** untuk merancang website infor
 - [Dokumen Desain](https://docs.google.com/document/d/1WwivPVjqX3xyllockqHMDHIPpvUPfdX1YAtfOjgvPUE/edit)
 - [Trello Kelompok](https://trello.com/b/OYt7AA1N/pbl-disain-web-dashboard-project-akhir)
 
-> Repository masih dalam tahap perencanaan; kode aplikasi belum tersedia. Pemilihan mitra, penggunaan React, dan jumlah anggota perlu dikonfirmasi kepada dosen.
+
