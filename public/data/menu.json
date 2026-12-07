@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "id": "demo-espresso-tonik",
+    "name": "Espresso Tonik",
+    "price": 24000,
+    "preferences": ["Segar", "Ringan"],
+    "isSample": true
+  },
+  {
+    "id": "demo-kopi-susu-gula-aren",
+    "name": "Kopi Susu Gula Aren",
+    "price": 22000,
+    "preferences": ["Manis", "Creamy"],
+    "isSample": true
+  },
+  {
+    "id": "demo-cappuccino-hangat",
+    "name": "Cappuccino Hangat",
+    "price": 23000,
+    "preferences": ["Hangat", "Creamy"],
+    "isSample": true
+  },
+  {
+    "id": "demo-americano-hangat",
+    "name": "Americano Hangat",
+    "price": 18000,
+    "preferences": ["Hangat", "Ringan"],
+    "isSample": true
+  },
+  {
+    "id": "demo-teh-melati-dingin",
+    "name": "Teh Melati Dingin",
+    "price": 14000,
+    "preferences": ["Segar", "Ringan", "Non-kopi"],
+    "isSample": true
+  },
+  {
+    "id": "demo-cokelat-susu-hangat",
+    "name": "Cokelat Susu Hangat",
+    "price": 21000,
+    "preferences": ["Hangat", "Manis", "Creamy", "Non-kopi"],
+    "isSample": true
+  },
+  {
+    "id": "demo-lemon-madu-dingin",
+    "name": "Lemon Madu Dingin",
+    "price": 17000,
+    "preferences": ["Segar", "Manis", "Non-kopi"],
+    "isSample": true
+  },
+  {
+    "id": "demo-matcha-latte-dingin",
+    "name": "Matcha Latte Dingin",
+    "price": 25000,
+    "preferences": ["Creamy", "Non-kopi"],
+    "isSample": true
+  }
+]

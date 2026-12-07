@@ -11,3 +11,8 @@ Thumbs.db
 output/
 .playwright-cli/
 docs/interviews-private/
+.venv/
+__pycache__/
+*.safetensors
+*.onnx
+*.bin

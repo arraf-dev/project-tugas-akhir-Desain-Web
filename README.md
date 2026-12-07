@@ -39,7 +39,7 @@ src/assets/         Aset yang diimpor oleh kode
 src/hooks/          Hook bersama saat dibutuhkan
 src/utils/          Fungsi utilitas saat dibutuhkan
 src/index.css       Tailwind dan tempat token global
-public/data/        menu.json, saat ini berisi []
+public/data/        menu.json, menu dan harga contoh untuk eksperimen Testing-Model
 public/images/      Aset gambar publik yang sudah diizinkan
 docs/               Arsitektur, panduan pengembangan, alur Git, dan hasil uji
 ```
@@ -72,3 +72,4 @@ Halaman final mencakup Beranda dengan profil singkat dan produk unggulan, Tentan
 - [Ringkasan proyek](docs/project-overview.md)
 - [Panduan pengembangan](docs/development-guide.md)
 - [Hasil uji fondasi](docs/testing.md)
+- [Menjalankan dan menguji Mood Brew di branch Testing-Model](docs/mood-brew.md)

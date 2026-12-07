@@ -4,13 +4,14 @@ const links = [
   { to: '/', label: 'Beranda' },
   { to: '/about', label: 'Tentang' },
   { to: '/products', label: 'Produk' },
+  { to: '/mood-brew', label: 'Mood Brew' },
   { to: '/contact', label: 'Kontak' },
 ]
 
 export default function Navbar() {
   return (
     <header className="border-b border-neutral-200">
-      <nav aria-label="Navigasi utama" className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:px-6">
+      <nav aria-label="Navigasi utama" className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-1 gap-y-1 px-4 py-2 sm:gap-x-4 sm:px-6">
         {links.map(({ to, label }) => (
           <NavLink
             key={to}

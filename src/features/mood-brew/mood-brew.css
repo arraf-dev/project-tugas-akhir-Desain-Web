@@ -1,0 +1,81 @@
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../../assets/instrument-serif/regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../../assets/instrument-serif/italic.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+.mood-brew {
+  --brew-ink: #30291f;
+  --brew-muted: #665e52;
+  --brew-line: #dcd5c9;
+  --brew-accent: #3b513e;
+  color: var(--brew-ink);
+}
+.brew-hero {
+  display: grid;
+  background: #eae6d7;
+  border-radius: 1.15rem;
+  overflow: clip;
+}
+.brew-hero > div { align-self: center; padding: clamp(1.6rem, 5vw, 3.8rem); }
+.brew-hero h1, .brew-panel h2, .brew-panel legend, .brew-results h2 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.13;
+}
+.brew-hero h1 { font-size: clamp(3.75rem, 7vw, 5.5rem); letter-spacing: -.035em; }
+.brew-hero em { color: var(--brew-accent); }
+.brew-hero p { max-width: 35ch; margin-top: .95rem; line-height: 1.55; }
+.brew-hero a { color: var(--brew-accent); text-decoration: underline; text-underline-offset: .18em; }
+.brew-hero img { width: 100%; height: 10rem; object-fit: cover; object-position: center 52%; }
+.brew-panels { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.brew-panel, .brew-results {
+  min-width: 0;
+  border: 1px solid var(--brew-line);
+  border-radius: 1rem;
+  padding: clamp(1.15rem, 2.8vw, 1.9rem);
+}
+.brew-panel h2, .brew-panel legend, .brew-results h2 { font-size: clamp(1.55rem, 3vw, 1.95rem); }
+.brew-panel p, .brew-results p { margin-top: .55rem; line-height: 1.55; color: var(--brew-muted); }
+.brew-panel fieldset { min-width: 0; }
+.brew-panel textarea {
+  display: block; width: 100%; margin-top: 1.2rem; padding: .8rem;
+  background: #fff; border: 1px solid #8f887c; border-radius: .55rem; resize: vertical;
+}
+.brew-panel textarea::placeholder { color: var(--brew-muted); }
+#brew-count { display: block; text-align: right; margin: .3rem 0 .8rem; color: var(--brew-muted); }
+.brew-button, .brew-link, .brew-options label { cursor: pointer; }
+.brew-button {
+  min-height: 2.75rem; padding: .55rem 1.1rem; border-radius: .5rem; font-weight: 600;
+  background: var(--brew-accent); color: #fff; transition: background-color .16s;
+}
+.brew-button:hover:enabled { background: #263b2b; }
+.brew-button:active:enabled { background: #182a1c; }
+.brew-button:disabled { background: #e6e3db; color: #625d52; cursor: default; }
+.brew-tastes { background: #f8f7f1; }
+.brew-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: 1.15rem 0; }
+.brew-options label {
+  display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: .45rem .7rem;
+  border: 1px solid var(--brew-line); border-radius: .55rem; background: white;
+}
+.brew-options input { accent-color: var(--brew-accent); }
+.brew-options label:hover, .brew-options label:has(:checked) { border-color: var(--brew-accent); }
+.brew-options label:has(:checked) { background: #e6eddf; }
+.brew-secondary span { margin-left: .35em; }
+.mood-brew :focus-visible, .brew-options label:has(:focus-visible) { outline: 3px solid #376f9c; outline-offset: 3px; }
+.brew-feedback:not(:empty) { margin-top: 1rem; padding-left: .85rem; border-left: 3px solid var(--brew-accent); }
+.brew-results { margin-top: 1rem; }
+.brew-results .brew-link { margin-top: .65rem; }
+.brew-link { display: inline-flex; gap: .35rem; align-items: center; min-height: 2.75rem; color: var(--brew-accent); text-decoration: underline; text-underline-offset: .2em; }
+.brew-reset { margin-top: .5rem; }
+@media (min-width: 42rem) {
+  .brew-hero { grid-template-columns: 1.1fr 1fr; }
+  .brew-hero img { height: 100%; min-height: 14rem; }
+  .brew-panels { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .brew-button { transition: none; } }
