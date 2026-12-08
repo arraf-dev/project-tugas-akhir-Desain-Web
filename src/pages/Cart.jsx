@@ -80,8 +80,8 @@ export default function Cart() {
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold sm:text-3xl">Keranjang &amp; Pemesanan Meja</h1>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            Total {totalItems} item · {formatRupiah(totalPrice)}
+          <p className="text-sm text-ink-muted dark:text-[#b5a8a0]">
+            Total {totalItems} item · <span className="font-semibold text-brand-primary dark:text-brand-secondary">{formatRupiah(totalPrice)}</span>
           </p>
         </div>
         {cartItems.length > 0 && (
@@ -98,11 +98,11 @@ export default function Cart() {
       <div className="grid gap-8 lg:grid-cols-12">
         <section className="space-y-6 lg:col-span-7" aria-label="Daftar item pesanan">
           {cartItems.length === 0 ? (
-            <div className="rounded-xl border border-neutral-200 p-6 text-sm dark:border-neutral-800">
+            <div className="rounded-xl border border-ink-muted/20 bg-surface-card p-6 text-sm dark:border-white/10 dark:bg-surface-dark-card">
               <p>Keranjang pesanan Anda masih kosong.</p>
               <Link
                 to="/products"
-                className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-neutral-900 px-4 text-sm font-semibold text-white dark:bg-neutral-100 dark:text-neutral-900"
+                className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-brand-primary px-4 text-sm font-semibold text-white hover:bg-brand-primary/90 dark:bg-brand-secondary dark:text-surface-dark dark:hover:bg-brand-secondary/90"
               >
                 Pilih Menu Sekarang
               </Link>
@@ -112,7 +112,7 @@ export default function Cart() {
               {cartItems.map(item => (
                 <li
                   key={item.cartKey}
-                  className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800"
+                  className="rounded-xl border border-ink-muted/20 bg-surface-card p-4 dark:border-white/10 dark:bg-surface-dark-card"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
@@ -120,7 +120,7 @@ export default function Cart() {
                         {item.name}
                         {item.variant ? ` (${item.variant})` : ''}
                       </h2>
-                      <p className="text-xs text-neutral-500">
+                      <p className="text-xs text-ink-muted dark:text-[#b5a8a0]">
                         {item.category} · {formatRupiah(item.price)}
                       </p>
                     </div>
@@ -130,7 +130,7 @@ export default function Cart() {
                         type="button"
                         onClick={() => onUpdateQty(item.cartKey, -1)}
                         aria-label={`Kurangi jumlah ${item.name}`}
-                        className="inline-flex min-h-9 min-w-9 items-center justify-center rounded border border-neutral-300 text-sm font-bold dark:border-neutral-700"
+                        className="inline-flex min-h-9 min-w-9 items-center justify-center rounded border border-ink-muted/30 text-sm font-bold hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10"
                       >
                         -
                       </button>
@@ -139,7 +139,7 @@ export default function Cart() {
                         type="button"
                         onClick={() => onUpdateQty(item.cartKey, 1)}
                         aria-label={`Tambah jumlah ${item.name}`}
-                        className="inline-flex min-h-9 min-w-9 items-center justify-center rounded border border-neutral-300 text-sm font-bold dark:border-neutral-700"
+                        className="inline-flex min-h-9 min-w-9 items-center justify-center rounded border border-ink-muted/30 text-sm font-bold hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10"
                       >
                         +
                       </button>
@@ -153,9 +153,9 @@ export default function Cart() {
                       onChange={event => onUpdateNote(item.cartKey, event.target.value)}
                       placeholder="Tambahkan catatan item..."
                       aria-label={`Catatan untuk ${item.name}`}
-                      className="min-h-9 flex-1 rounded border border-neutral-300 px-2.5 text-xs dark:border-neutral-700 dark:bg-neutral-950"
+                      className="min-h-9 flex-1 rounded border border-ink-muted/30 bg-surface-light px-2.5 text-xs dark:border-white/15 dark:bg-surface-dark"
                     />
-                    <span className="text-sm font-semibold">
+                    <span className="text-sm font-semibold text-brand-primary dark:text-brand-secondary">
                       {formatRupiah(item.price * item.qty)}
                     </span>
                   </div>
@@ -165,10 +165,10 @@ export default function Cart() {
           )}
 
           {quickRecommendations.length > 0 && (
-            <div className="space-y-3 rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
+            <div className="space-y-3 rounded-xl border border-ink-muted/20 bg-surface-card p-4 dark:border-white/10 dark:bg-surface-dark-card">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-semibold">Tambah Menu Lainnya</h2>
-                <Link to="/products" className="text-xs underline underline-offset-4">
+                <Link to="/products" className="text-xs font-medium text-brand-primary underline underline-offset-4 hover:text-brand-secondary dark:text-brand-secondary">
                   Lihat Katalog
                 </Link>
               </div>
@@ -176,16 +176,16 @@ export default function Cart() {
                 {quickRecommendations.map(item => (
                   <li
                     key={item.id}
-                    className="flex flex-col justify-between rounded-lg border border-neutral-200 p-3 dark:border-neutral-800"
+                    className="flex flex-col justify-between rounded-lg border border-ink-muted/20 bg-surface-light p-3 dark:border-white/10 dark:bg-surface-dark"
                   >
                     <div>
                       <p className="text-xs font-semibold">{item.name}</p>
-                      <p className="mt-0.5 text-xs text-neutral-500">{formatRupiah(item.price)}</p>
+                      <p className="mt-0.5 text-xs text-ink-muted dark:text-[#b5a8a0]">{formatRupiah(item.price)}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => onAddToCart(item, item.variants?.[0] ?? '', '')}
-                      className="mt-2 inline-flex min-h-9 items-center justify-center rounded border border-neutral-300 px-2 text-xs font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                      className="mt-2 inline-flex min-h-9 items-center justify-center rounded border border-ink-muted/30 px-2 text-xs font-medium hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10"
                     >
                       + Tambah
                     </button>
@@ -200,7 +200,7 @@ export default function Cart() {
           <form
             onSubmit={handleCheckoutSubmit}
             noValidate
-            className="space-y-5 rounded-xl border border-neutral-200 p-5 dark:border-neutral-800"
+            className="space-y-5 rounded-xl border border-ink-muted/20 bg-surface-card p-5 dark:border-white/10 dark:bg-surface-dark-card"
           >
             <h2 className="text-lg font-bold">Data Pemesan &amp; Meja</h2>
 
@@ -217,7 +217,7 @@ export default function Cart() {
                   setCheckoutErrors(prev => ({ ...prev, customerName: '' }))
                 }}
                 placeholder="Masukkan nama Anda"
-                className="mt-1.5 min-h-11 w-full rounded-lg border border-neutral-300 px-3 text-sm dark:border-neutral-700 dark:bg-neutral-950"
+                className="mt-1.5 min-h-11 w-full rounded-lg border border-ink-muted/30 bg-surface-card px-3 text-sm dark:border-white/15 dark:bg-surface-dark"
               />
               {checkoutErrors.customerName && (
                 <p role="alert" className="mt-1 text-xs text-red-600">
@@ -239,8 +239,8 @@ export default function Cart() {
                       onClick={() => onSelectArea(area.key)}
                       className={`min-h-10 rounded-lg border px-2 text-xs font-semibold ${
                         isActive
-                          ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900'
-                          : 'border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800'
+                          ? 'border-brand-primary bg-brand-primary text-white dark:border-brand-secondary dark:bg-brand-secondary dark:text-surface-dark'
+                          : 'border-ink-muted/30 hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10'
                       }`}
                     >
                       {area.label}
@@ -266,10 +266,10 @@ export default function Cart() {
                         onClick={() => onSelectTable(table.id)}
                         className={`min-h-11 rounded-lg border px-2 text-xs font-semibold ${
                           isOccupied
-                            ? 'cursor-not-allowed border-neutral-200 bg-neutral-100 text-neutral-400 line-through dark:border-neutral-800 dark:bg-neutral-900'
+                            ? 'cursor-not-allowed border-ink-muted/15 bg-surface-light text-ink-muted/60 line-through dark:border-white/5 dark:bg-surface-dark'
                             : isSelected
-                              ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900'
-                              : 'border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800'
+                              ? 'border-brand-primary bg-brand-primary text-white dark:border-brand-secondary dark:bg-brand-secondary dark:text-surface-dark'
+                              : 'border-ink-muted/30 hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10'
                         }`}
                       >
                         {table.label}
@@ -301,8 +301,8 @@ export default function Cart() {
                       onClick={() => setPaymentMethod(method.key)}
                       className={`rounded-lg border p-3 text-left ${
                         isActive
-                          ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900'
-                          : 'border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800'
+                          ? 'border-brand-primary bg-brand-primary text-white dark:border-brand-secondary dark:bg-brand-secondary dark:text-surface-dark'
+                          : 'border-ink-muted/30 hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10'
                       }`}
                     >
                       <span className="block text-sm font-semibold">{method.label}</span>
@@ -313,10 +313,10 @@ export default function Cart() {
               </div>
             </div>
 
-            <div className="border-t border-neutral-200 pt-4 dark:border-neutral-800">
+            <div className="border-t border-ink-muted/20 pt-4 dark:border-white/10">
               <div className="flex items-center justify-between text-base font-bold">
                 <span>Total Pembayaran</span>
-                <span>{formatRupiah(totalPrice)}</span>
+                <span className="text-brand-primary dark:text-brand-secondary">{formatRupiah(totalPrice)}</span>
               </div>
               {checkoutErrors.cart && (
                 <p role="alert" className="mt-2 text-xs text-red-600">
@@ -328,7 +328,7 @@ export default function Cart() {
             <div className="flex flex-col gap-2">
               <button
                 type="submit"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-neutral-900 px-4 text-sm font-semibold text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-brand-primary px-4 text-sm font-semibold text-white hover:bg-brand-primary/90 dark:bg-brand-secondary dark:text-surface-dark dark:hover:bg-brand-secondary/90"
               >
                 Konfirmasi &amp; Buat Pesanan
               </button>
@@ -336,7 +336,7 @@ export default function Cart() {
                 href={CAFE_CHANNELS.gofood}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-emerald-600 px-4 text-sm font-medium text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-brand-accent px-4 text-sm font-medium text-brand-accent hover:bg-brand-accent/10 dark:border-[#6ec4a7]/60 dark:text-[#8fd9bf]"
               >
                 Atau Pesan Antar via GoFood
               </a>

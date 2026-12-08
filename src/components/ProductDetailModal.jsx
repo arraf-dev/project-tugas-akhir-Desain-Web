@@ -46,27 +46,27 @@ export default function ProductDetailModal({ selectedProduct, onClose, onAddToCa
     >
       <div
         onClick={event => event.stopPropagation()}
-        className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-xl bg-white p-6 shadow-xl dark:bg-neutral-900"
+        className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-xl border border-ink-muted/20 bg-surface-card p-6 shadow-xl dark:border-white/10 dark:bg-surface-dark-card"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-medium text-neutral-500 uppercase">{selectedProduct.category}</p>
+            <p className="text-xs font-semibold tracking-wider text-brand-secondary uppercase">{selectedProduct.category}</p>
             <h2 id="product-modal-title" className="mt-1 text-xl font-bold">
               {selectedProduct.name}
             </h2>
-            <p className="mt-1 text-lg font-semibold">{formatRupiah(selectedProduct.price)}</p>
+            <p className="mt-1 text-lg font-semibold text-brand-primary dark:text-brand-secondary">{formatRupiah(selectedProduct.price)}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup detail produk"
-            className="inline-flex min-h-10 min-w-10 items-center justify-center rounded border border-neutral-300 text-sm hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+            className="inline-flex min-h-10 min-w-10 items-center justify-center rounded border border-ink-muted/30 text-sm hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10"
           >
             ✕
           </button>
         </div>
 
-        <div className="mt-4 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-800">
+        <div className="mt-4 overflow-hidden rounded-lg border border-ink-muted/20 bg-surface-light dark:border-white/10 dark:bg-surface-dark">
           {!imageError && selectedProduct.image ? (
             <img
               src={resolveAssetUrl(selectedProduct.image)}
@@ -75,7 +75,7 @@ export default function ProductDetailModal({ selectedProduct, onClose, onAddToCa
               className="h-48 w-full object-cover"
             />
           ) : (
-            <div className="flex h-36 items-center justify-center text-sm text-neutral-500">
+            <div className="flex h-36 items-center justify-center text-sm text-ink-muted dark:text-[#b5a8a0]">
               Foto {selectedProduct.name} belum tersedia
             </div>
           )}
@@ -88,7 +88,7 @@ export default function ProductDetailModal({ selectedProduct, onClose, onAddToCa
               {selectedProduct.tags.map(tag => (
                 <span
                   key={tag}
-                  className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+                  className="rounded-full bg-surface-light px-2.5 py-0.5 text-xs text-ink-muted dark:bg-surface-dark dark:text-[#b5a8a0]"
                 >
                   #{tag}
                 </span>
@@ -107,9 +107,9 @@ export default function ProductDetailModal({ selectedProduct, onClose, onAddToCa
                     <span>{attr.label}</span>
                     <span>{attr.value}/100</span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-surface-light dark:bg-surface-dark">
                     <div
-                      className="h-full rounded-full bg-neutral-900 dark:bg-neutral-200"
+                      className="h-full rounded-full bg-brand-secondary"
                       style={{ width: `${Math.max(0, Math.min(100, attr.value))}%` }}
                     />
                   </div>
@@ -139,8 +139,8 @@ export default function ProductDetailModal({ selectedProduct, onClose, onAddToCa
                     aria-pressed={isActive}
                     className={`min-h-10 rounded-lg border px-4 text-sm font-medium ${
                       isActive
-                        ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900'
-                        : 'border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800'
+                        ? 'border-brand-primary bg-brand-primary text-white dark:border-brand-secondary dark:bg-brand-secondary dark:text-surface-dark'
+                        : 'border-ink-muted/30 hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10'
                     }`}
                   >
                     {variant}
@@ -169,12 +169,12 @@ export default function ProductDetailModal({ selectedProduct, onClose, onAddToCa
               setAddedFeedback(false)
             }}
             placeholder="Contoh: less sugar, es sedikit, sambal dipisah..."
-            className="mt-1.5 w-full rounded-lg border border-neutral-300 p-2.5 text-sm dark:border-neutral-700 dark:bg-neutral-950"
+            className="mt-1.5 w-full rounded-lg border border-ink-muted/30 bg-surface-card p-2.5 text-sm dark:border-white/15 dark:bg-surface-dark"
           />
         </div>
 
         {addedFeedback && (
-          <p role="status" className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+          <p role="status" className="mt-3 rounded-lg bg-brand-accent/15 px-3 py-2 text-xs font-medium text-brand-accent dark:bg-brand-accent/30 dark:text-[#8fd9bf]">
             Menu berhasil ditambahkan ke keranjang.
           </p>
         )}
@@ -183,14 +183,14 @@ export default function ProductDetailModal({ selectedProduct, onClose, onAddToCa
           <button
             type="button"
             onClick={handleAdd}
-            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-neutral-900 px-4 text-sm font-semibold text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900"
+            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-brand-primary px-4 text-sm font-semibold text-white hover:bg-brand-primary/90 dark:bg-brand-secondary dark:text-surface-dark dark:hover:bg-brand-secondary/90"
           >
             Tambah ke Keranjang
           </button>
           <Link
             to="/cart"
             onClick={onClose}
-            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-neutral-300 px-4 text-sm font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-ink-muted/30 px-4 text-sm font-medium hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10"
           >
             Pick-up / Dine-in
           </Link>
@@ -198,7 +198,7 @@ export default function ProductDetailModal({ selectedProduct, onClose, onAddToCa
             href={CAFE_CHANNELS.gofood}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald-600 px-4 text-sm font-medium text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-brand-accent px-4 text-sm font-medium text-brand-accent hover:bg-brand-accent/10 dark:border-[#6ec4a7]/60 dark:text-[#8fd9bf] dark:hover:bg-brand-accent/20"
           >
             Pesan via GoFood
           </a>

@@ -2,4 +2,44 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* UI/UX Lead dan Frontend B dapat menambahkan token global melalui @theme di bawah ini. */
+@theme {
+  --color-brand-primary: #3F2F17;
+  --color-brand-secondary: #c67c4e;
+  --color-brand-accent: #00AA13;
+  --color-surface-light: #faf7f2;
+  --color-surface-card: #ffffff;
+  --color-surface-dark: #181412;
+  --color-surface-dark-card: #241e1b;
+  --color-ink-primary: #1f1a17;
+  --color-ink-muted: #6b5e57;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-light);
+    color: var(--color-ink-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body {
+    background-color: var(--color-surface-dark);
+    color: #FBF9F6;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-brand-secondary);
+    outline-offset: 2px;
+  }
+}

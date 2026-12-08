@@ -14,10 +14,10 @@ export default function MainLayout() {
   }, [pathname, closeDrawer])
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+    <div className="flex min-h-screen flex-col bg-surface-light text-ink-primary dark:bg-surface-dark dark:text-[#f5efe6]">
       <a
         href="#konten-utama"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-neutral-900"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-4 focus:z-50 focus:rounded focus:bg-surface-card focus:px-3 focus:py-2 focus:text-ink-primary dark:focus:bg-surface-dark-card dark:focus:text-[#f5efe6]"
       >
         Lewati ke konten utama
       </a>

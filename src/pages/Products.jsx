@@ -89,14 +89,14 @@ export default function Products() {
     <div className="space-y-8">
       <header className="space-y-2">
         <h1 className="text-2xl font-bold sm:text-3xl">Menu Cafe Jawara</h1>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <p className="text-sm text-ink-muted dark:text-[#b5a8a0]">
           Pilih kategori, rentang harga, atau gunakan Mood Brew untuk menemukan menu yang cocok.
         </p>
       </header>
 
       <section
         aria-label="Rekomendasi Mood Brew"
-        className="rounded-xl border border-neutral-200 p-5 dark:border-neutral-800"
+        className="rounded-xl border border-ink-muted/20 bg-surface-card p-5 dark:border-white/10 dark:bg-surface-dark-card"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-semibold">Mood Brew</h2>
@@ -104,7 +104,7 @@ export default function Products() {
             <button
               type="button"
               onClick={onResetMood}
-              className="text-xs font-medium underline underline-offset-4"
+              className="text-xs font-medium text-brand-secondary underline underline-offset-4"
             >
               Reset Mood
             </button>
@@ -121,11 +121,11 @@ export default function Products() {
             value={moodDraft}
             onChange={event => setMoodDraft(event.target.value)}
             placeholder="Lagi ngerasa gimana hari ini? (misal: capek nugas, butuh segar)"
-            className="min-h-11 flex-1 rounded-lg border border-neutral-300 px-3 text-sm dark:border-neutral-700 dark:bg-neutral-950"
+            className="min-h-11 flex-1 rounded-lg border border-ink-muted/30 bg-surface-card px-3 text-sm dark:border-white/15 dark:bg-surface-dark"
           />
           <button
             type="submit"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-neutral-900 px-4 text-sm font-semibold text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-primary px-4 text-sm font-semibold text-white hover:bg-brand-primary/90 dark:bg-brand-secondary dark:text-surface-dark dark:hover:bg-brand-secondary/90"
           >
             Analisis Mood
           </button>
@@ -142,8 +142,8 @@ export default function Products() {
                 aria-pressed={isActive}
                 className={`min-h-9 rounded-full border px-3 text-xs font-medium ${
                   isActive
-                    ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900'
-                    : 'border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800'
+                    ? 'border-brand-primary bg-brand-primary text-white dark:border-brand-secondary dark:bg-brand-secondary dark:text-surface-dark'
+                    : 'border-ink-muted/30 hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10'
                 }`}
               >
                 {pref.label}
@@ -152,10 +152,10 @@ export default function Products() {
           })}
         </div>
 
-        <p className="mt-2 text-xs text-neutral-500">{MOOD_TRANSPARENCY_NOTE}</p>
+        <p className="mt-2 text-xs text-ink-muted dark:text-[#b5a8a0]">{MOOD_TRANSPARENCY_NOTE}</p>
 
         {moodResult && (
-          <div className="mt-4 space-y-3 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+          <div className="mt-4 space-y-3 border-t border-ink-muted/20 pt-4 dark:border-white/10">
             <div className="text-sm">
               {moodResult.inputText && (
                 <p>
@@ -164,11 +164,11 @@ export default function Products() {
                 </p>
               )}
               {moodResult.suggestedPref ? (
-                <p className="text-neutral-600 dark:text-neutral-400">
+                <p className="text-ink-muted dark:text-[#b5a8a0]">
                   Preferensi rasa aktif: <strong className="capitalize">{moodResult.suggestedPref}</strong>
                 </p>
               ) : (
-                <p className="text-neutral-600 dark:text-neutral-400">
+                <p className="text-ink-muted dark:text-[#b5a8a0]">
                   Suasana hati terdeteksi netral. Silakan pilih chip preferensi rasa di atas secara manual.
                 </p>
               )}
@@ -181,11 +181,11 @@ export default function Products() {
                     <button
                       type="button"
                       onClick={() => onSelectProduct(item)}
-                      className="flex w-full flex-col items-start rounded-lg border border-neutral-300 p-3 text-left hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-900"
+                      className="flex w-full flex-col items-start rounded-lg border border-ink-muted/25 bg-surface-light p-3 text-left hover:border-brand-secondary hover:bg-brand-secondary/5 dark:border-white/10 dark:bg-surface-dark dark:hover:bg-white/5"
                     >
-                      <span className="text-xs text-neutral-500">{item.category}</span>
+                      <span className="text-xs font-semibold text-brand-secondary">{item.category}</span>
                       <span className="font-semibold">{item.name}</span>
-                      <span className="mt-1 text-sm font-medium">{formatRupiah(item.price)}</span>
+                      <span className="mt-1 text-sm font-medium text-brand-primary dark:text-brand-secondary">{formatRupiah(item.price)}</span>
                     </button>
                   </li>
                 ))}
@@ -208,8 +208,8 @@ export default function Products() {
                 onClick={() => onChangeCategory(category)}
                 className={`min-h-10 rounded-lg border px-4 text-sm font-medium ${
                   isActive
-                    ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900'
-                    : 'border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800'
+                    ? 'border-brand-primary bg-brand-primary text-white dark:border-brand-secondary dark:bg-brand-secondary dark:text-surface-dark'
+                    : 'border-ink-muted/30 bg-surface-card hover:bg-brand-secondary/10 dark:border-white/15 dark:bg-surface-dark-card dark:hover:bg-white/10'
                 }`}
               >
                 {category}
@@ -229,8 +229,8 @@ export default function Products() {
                 onClick={() => onChangePriceRange(range.key)}
                 className={`min-h-9 rounded-full border px-3.5 text-xs font-medium ${
                   isActive
-                    ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900'
-                    : 'border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800'
+                    ? 'border-brand-primary bg-brand-primary text-white dark:border-brand-secondary dark:bg-brand-secondary dark:text-surface-dark'
+                    : 'border-ink-muted/30 bg-surface-card hover:bg-brand-secondary/10 dark:border-white/15 dark:bg-surface-dark-card dark:hover:bg-white/10'
                 }`}
               >
                 {range.label}
@@ -246,7 +246,7 @@ export default function Products() {
             {Array.from({ length: 6 }).map((_, index) => (
               <div
                 key={index}
-                className="h-44 animate-pulse rounded-xl border border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900"
+                className="h-44 animate-pulse rounded-xl border border-ink-muted/20 bg-surface-card dark:border-white/10 dark:bg-surface-dark-card"
               />
             ))}
           </div>
@@ -258,7 +258,7 @@ export default function Products() {
             <button
               type="button"
               onClick={retry}
-              className="mt-3 inline-flex min-h-10 items-center rounded-lg bg-neutral-900 px-4 text-sm font-medium text-white"
+              className="mt-3 inline-flex min-h-10 items-center rounded-lg bg-brand-primary px-4 text-sm font-medium text-white dark:bg-brand-secondary dark:text-surface-dark"
             >
               Coba Lagi
             </button>
@@ -266,13 +266,13 @@ export default function Products() {
         )}
 
         {isEmpty && (
-          <p role="status" className="rounded-xl border border-neutral-200 p-6 text-sm text-neutral-600 dark:border-neutral-800">
+          <p role="status" className="rounded-xl border border-ink-muted/20 bg-surface-card p-6 text-sm text-ink-muted dark:border-white/10 dark:bg-surface-dark-card dark:text-[#b5a8a0]">
             Katalog menu masih kosong. Silakan kembali beberapa saat lagi.
           </p>
         )}
 
         {!isLoading && !isError && !isEmpty && filteredMenu.length === 0 && (
-          <div role="status" className="rounded-xl border border-neutral-200 p-6 text-sm dark:border-neutral-800">
+          <div role="status" className="rounded-xl border border-ink-muted/20 bg-surface-card p-6 text-sm dark:border-white/10 dark:bg-surface-dark-card">
             <p>Tidak ada menu yang cocok dengan kombinasi filter kategori dan rentang harga saat ini.</p>
             <button
               type="button"
@@ -280,7 +280,7 @@ export default function Products() {
                 onChangeCategory('Semua')
                 onChangePriceRange('all')
               }}
-              className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-neutral-300 px-4 text-xs font-medium"
+              className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-ink-muted/30 px-4 text-xs font-medium hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10"
             >
               Tampilkan Semua Menu
             </button>
@@ -292,27 +292,27 @@ export default function Products() {
             {filteredMenu.map(item => (
               <li
                 key={item.id}
-                className="flex flex-col justify-between rounded-xl border border-neutral-200 p-4 dark:border-neutral-800"
+                className="flex flex-col justify-between rounded-xl border border-ink-muted/20 bg-surface-card p-4 dark:border-white/10 dark:bg-surface-dark-card"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-neutral-500">{item.category}</span>
+                    <span className="text-xs font-semibold text-brand-secondary">{item.category}</span>
                     {item.variants.length > 0 && (
-                      <span className="rounded bg-neutral-100 px-2 py-0.5 text-xs dark:bg-neutral-800">
+                      <span className="rounded bg-surface-light px-2 py-0.5 text-xs text-ink-muted dark:bg-surface-dark dark:text-[#b5a8a0]">
                         {item.variants.join(' / ')}
                       </span>
                     )}
                   </div>
                   <h3 className="mt-1 text-base font-bold">{item.name}</h3>
-                  <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">{item.shortDesc}</p>
+                  <p className="mt-1 text-xs text-ink-muted dark:text-[#b5a8a0]">{item.shortDesc}</p>
                 </div>
 
                 <div className="mt-4 flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold">{formatRupiah(item.price)}</span>
+                  <span className="text-sm font-bold text-brand-primary dark:text-brand-secondary">{formatRupiah(item.price)}</span>
                   <button
                     type="button"
                     onClick={() => onSelectProduct(item)}
-                    className="inline-flex min-h-10 items-center rounded-lg bg-neutral-900 px-3.5 text-xs font-semibold text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900"
+                    className="inline-flex min-h-10 items-center rounded-lg bg-brand-primary px-3.5 text-xs font-semibold text-white hover:bg-brand-primary/90 dark:bg-brand-secondary dark:text-surface-dark dark:hover:bg-brand-secondary/90"
                   >
                     Detail &amp; Pesan
                   </button>

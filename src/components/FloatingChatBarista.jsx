@@ -9,12 +9,12 @@ export default function FloatingChatBarista() {
       {isChatOpen && (
         <section
           aria-label="Panel Bantuan Chat Barista"
-          className="w-72 rounded-xl border border-neutral-200 bg-white p-4 shadow-lg dark:border-neutral-700 dark:bg-neutral-900"
+          className="w-72 rounded-xl border border-ink-muted/20 bg-surface-card p-4 shadow-lg dark:border-white/15 dark:bg-surface-dark-card"
         >
           <div className="flex items-start justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold">Butuh Bantuan Barista?</h2>
-              <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
+              <p className="mt-1 text-xs text-ink-muted dark:text-[#b5a8a0]">
                 Hubungi tim {CAFE_INFO.name} untuk pertanyaan menu, alergen, atau ketersediaan meja.
               </p>
             </div>
@@ -22,7 +22,7 @@ export default function FloatingChatBarista() {
               type="button"
               onClick={closeChat}
               aria-label="Tutup panel bantuan"
-              className="rounded px-2 py-1 text-xs hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="rounded px-2 py-1 text-xs hover:bg-brand-secondary/10 dark:hover:bg-white/10"
             >
               ✕
             </button>
@@ -32,7 +32,7 @@ export default function FloatingChatBarista() {
               href={CAFE_CHANNELS.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center justify-center rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-700"
+              className="inline-flex min-h-10 items-center justify-center rounded-lg bg-brand-accent px-3 text-xs font-semibold text-white hover:bg-brand-accent/90"
             >
               Chat via WhatsApp Resmi
             </a>
@@ -40,7 +40,7 @@ export default function FloatingChatBarista() {
               href={CAFE_CHANNELS.gofood}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center justify-center rounded-lg border border-neutral-300 px-3 text-xs font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              className="inline-flex min-h-10 items-center justify-center rounded-lg border border-ink-muted/30 px-3 text-xs font-medium hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10"
             >
               Pesan Antar via GoFood
             </a>
@@ -52,7 +52,7 @@ export default function FloatingChatBarista() {
         type="button"
         onClick={toggleChat}
         aria-expanded={isChatOpen}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-neutral-900 px-4 text-sm font-medium text-white shadow-md hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-primary px-4 text-sm font-medium text-white shadow-md hover:bg-brand-primary/90 dark:bg-brand-secondary dark:text-surface-dark dark:hover:bg-brand-secondary/90"
       >
         <span>Chat Barista</span>
       </button>
