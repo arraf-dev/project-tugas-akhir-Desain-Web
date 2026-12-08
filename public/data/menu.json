@@ -1,1 +1,510 @@
-[]
+[
+  {
+    "id": "bakmi-jawara",
+    "name": "Bakmi Jawara",
+    "category": "Makanan Berat",
+    "price": 23000,
+    "shortDesc": "Bakmi khas Cafe Jawara dengan pilihan penyajian goreng atau rebus.",
+    "composition": "Mie telur kenyal, suwiran ayam, telur, sayuran segar, dan bumbu rempah khas Cafe Jawara.",
+    "image": "/images/bakmi-jawara.jpg",
+    "variants": ["Goreng", "Rebus"],
+    "tags": ["hangat", "gurih", "tidak-manis"],
+    "flavorProfile": [
+      { "label": "Gurih", "value": 90 },
+      { "label": "Aromatik", "value": 75 },
+      { "label": "Pedas", "value": 35 }
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": "mie-chili-oil",
+    "name": "Mie Chili Oil",
+    "category": "Makanan Berat",
+    "price": 15000,
+    "shortDesc": "Mie chili oil, ayam cincang, dan pakcoy.",
+    "composition": "Mie kenyal berlapis chili oil aromatik, topping ayam cincang berbumbu, dan pakcoy segar.",
+    "image": "/images/mie-chili-oil.jpg",
+    "variants": [],
+    "tags": ["hangat", "gurih", "pedas", "tidak-manis"],
+    "flavorProfile": [
+      { "label": "Pedas", "value": 80 },
+      { "label": "Gurih", "value": 85 },
+      { "label": "Aromatik", "value": 80 }
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": "rice-bowl-jawara",
+    "name": "Rice Bowl Jawara",
+    "category": "Makanan Berat",
+    "price": 18000,
+    "shortDesc": "Ayam krispi, sambal jawara, nasi daun jeruk.",
+    "composition": "Nasi daun jeruk wangi, potongan ayam krispi renyah, dan sambal khas Jawara.",
+    "image": "/images/rice-bowl-jawara.jpg",
+    "variants": [],
+    "tags": ["hangat", "gurih", "pedas", "tidak-manis"],
+    "flavorProfile": [
+      { "label": "Gurih", "value": 90 },
+      { "label": "Pedas", "value": 75 },
+      { "label": "Aromatik", "value": 85 }
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": "rice-bowl-ayam-bakar",
+    "name": "Rice Bowl Ayam Bakar",
+    "category": "Makanan Berat",
+    "price": 18000,
+    "shortDesc": "Ayam bakar, nasi, dan sambal.",
+    "composition": "Nasi putih hangat, potongan ayam bakar bumbu manis gurih, lalapan segar, dan sambal.",
+    "image": "/images/rice-bowl-ayam-bakar.jpg",
+    "variants": [],
+    "tags": ["hangat", "gurih", "manis"],
+    "flavorProfile": [
+      { "label": "Gurih", "value": 85 },
+      { "label": "Manis", "value": 65 },
+      { "label": "Pedas", "value": 55 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "rice-bowl-salted-egg-chicken",
+    "name": "Rice Bowl Salted Egg Chicken",
+    "category": "Makanan Berat",
+    "price": 18000,
+    "shortDesc": "Ayam krispi, saus salted egg, nasi, dan sambal matah.",
+    "composition": "Nasi putih hangat, ayam krispi, siraman saus telur asin creamy, dan sambal matah segar.",
+    "image": "/images/rice-bowl-salted-egg-chicken.jpg",
+    "variants": [],
+    "tags": ["creamy", "gurih", "hangat"],
+    "flavorProfile": [
+      { "label": "Creamy", "value": 85 },
+      { "label": "Gurih", "value": 90 },
+      { "label": "Pedas", "value": 50 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "rice-bowl-taichan",
+    "name": "Rice Bowl Taichan",
+    "category": "Makanan Berat",
+    "price": 18000,
+    "shortDesc": "Sate taichan, nasi, dan sambal.",
+    "composition": "Nasi putih hangat, potongan sate ayam taichan panggang gurih, dan sambal taichan pedas.",
+    "image": "/images/rice-bowl-taichan.jpg",
+    "variants": [],
+    "tags": ["hangat", "pedas", "ringan", "tidak-manis"],
+    "flavorProfile": [
+      { "label": "Pedas", "value": 85 },
+      { "label": "Gurih", "value": 80 },
+      { "label": "Aromatik", "value": 65 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "rice-bowl-katsu",
+    "name": "Rice Bowl Katsu",
+    "category": "Makanan Berat",
+    "price": 18000,
+    "shortDesc": "Ayam katsu, nasi, dan salad.",
+    "composition": "Nasi putih hangat, ayam katsu renyah berlapis tepung roti, dan salad sayur dengan dressing.",
+    "image": "/images/rice-bowl-katsu.jpg",
+    "variants": [],
+    "tags": ["hangat", "gurih", "tidak-manis"],
+    "flavorProfile": [
+      { "label": "Gurih", "value": 85 },
+      { "label": "Creamy", "value": 45 },
+      { "label": "Aromatik", "value": 60 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "pempek",
+    "name": "Pempek",
+    "category": "Camilan",
+    "price": 12000,
+    "shortDesc": "Pempek goreng renyah dengan kuah cuko dan potongan timun.",
+    "composition": "Pempek ikan pilihan, kuah cuko asam manis pedas, dan irisan timun segar.",
+    "image": "/images/pempek.jpg",
+    "variants": [],
+    "tags": ["gurih", "hangat", "segar"],
+    "flavorProfile": [
+      { "label": "Gurih", "value": 85 },
+      { "label": "Pedas", "value": 55 },
+      { "label": "Manis", "value": 50 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "french-fries",
+    "name": "French Fries",
+    "category": "Camilan",
+    "price": 10000,
+    "shortDesc": "Kentang goreng renyah gurih cocok untuk teman nongkrong.",
+    "composition": "Kentang potong shoestring digoreng keemasan dengan taburan garam gurih dan saus cocol.",
+    "image": "/images/french-fries.jpg",
+    "variants": [],
+    "tags": ["ringan", "gurih", "tidak-manis"],
+    "flavorProfile": [
+      { "label": "Gurih", "value": 80 },
+      { "label": "Aromatik", "value": 55 }
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": "cireng",
+    "name": "Cireng",
+    "category": "Camilan",
+    "price": 10000,
+    "shortDesc": "Cireng renyah isi 5 pcs dengan sambal rujak.",
+    "composition": "5 potong aci goreng renyah di luar kenyal di dalam, disajikan dengan bumbu rujak manis pedas.",
+    "image": "/images/cireng.jpg",
+    "variants": [],
+    "tags": ["ringan", "gurih", "hangat"],
+    "flavorProfile": [
+      { "label": "Gurih", "value": 80 },
+      { "label": "Pedas", "value": 60 },
+      { "label": "Manis", "value": 45 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "pisang-goreng",
+    "name": "Pisang Goreng",
+    "category": "Camilan",
+    "price": 8000,
+    "shortDesc": "Pisang goreng hangat isi 4 pcs.",
+    "composition": "4 potong pisang pilihan berbalut adonan tepung renyah, digoreng hangat.",
+    "image": "/images/pisang-goreng.jpg",
+    "variants": [],
+    "tags": ["manis", "hangat", "ringan"],
+    "flavorProfile": [
+      { "label": "Manis", "value": 80 },
+      { "label": "Gurih", "value": 55 },
+      { "label": "Aromatik", "value": 70 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "mendoan",
+    "name": "Mendoan",
+    "category": "Camilan",
+    "price": 8000,
+    "shortDesc": "Tempe mendoan hangat isi 3 pcs dengan sambal kecap.",
+    "composition": "3 potong tempe tipis berbalut tepung berbumbu daun bawang dan ketumbar, disajikan dengan sambal kecap.",
+    "image": "/images/mendoan.jpg",
+    "variants": [],
+    "tags": ["hangat", "gurih", "ringan", "tidak-manis"],
+    "flavorProfile": [
+      { "label": "Gurih", "value": 85 },
+      { "label": "Aromatik", "value": 75 },
+      { "label": "Pedas", "value": 45 }
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": "tahu-bakso",
+    "name": "Tahu Bakso",
+    "category": "Camilan",
+    "price": 10000,
+    "shortDesc": "Tahu bakso gurih isi 3 pcs.",
+    "composition": "3 potong tahu goreng berisi adonan daging bakso gurih lembut, disajikan hangat.",
+    "image": "/images/tahu-bakso.jpg",
+    "variants": [],
+    "tags": ["hangat", "gurih", "tidak-manis"],
+    "flavorProfile": [
+      { "label": "Gurih", "value": 85 },
+      { "label": "Aromatik", "value": 65 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "americano",
+    "name": "Americano",
+    "category": "Kopi",
+    "price": 14000,
+    "shortDesc": "Espresso house blend dan air mineral, tersedia Hot/Ice.",
+    "composition": "Double shot espresso pilihan dan air mineral tanpa tambahan gula.",
+    "image": "/images/americano.jpg",
+    "variants": ["Hot", "Ice"],
+    "tags": ["ringan", "tidak-manis", "hangat", "dingin"],
+    "flavorProfile": [
+      { "label": "Aromatik", "value": 90 },
+      { "label": "Pahit", "value": 75 },
+      { "label": "Manis", "value": 10 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "latte",
+    "name": "Latte",
+    "category": "Kopi",
+    "price": 18000,
+    "shortDesc": "Espresso lembut berpadu susu segar, tersedia Hot/Ice.",
+    "composition": "Espresso house blend dan susu segar steamed atau dingin dengan tekstur creamy seimbang.",
+    "image": "/images/latte.jpg",
+    "variants": ["Hot", "Ice"],
+    "tags": ["creamy", "hangat", "dingin", "tidak-manis"],
+    "flavorProfile": [
+      { "label": "Creamy", "value": 85 },
+      { "label": "Aromatik", "value": 80 },
+      { "label": "Manis", "value": 30 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "kopi-jawara",
+    "name": "Kopi Jawara",
+    "category": "Kopi",
+    "price": 15000,
+    "shortDesc": "Espresso, susu, dan sirup gula aren.",
+    "composition": "Espresso signature Cafe Jawara, susu segar creamy, dan sirup gula aren pilihan dengan es batu.",
+    "image": "/images/kopi-jawara.jpg",
+    "variants": [],
+    "tags": ["creamy", "manis", "dingin"],
+    "flavorProfile": [
+      { "label": "Creamy", "value": 85 },
+      { "label": "Manis", "value": 75 },
+      { "label": "Aromatik", "value": 80 }
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": "popcorn-latte",
+    "name": "Popcorn Latte",
+    "category": "Kopi",
+    "price": 18000,
+    "shortDesc": "Espresso, susu rasa popcorn.",
+    "composition": "Espresso house blend, susu segar, dan sirup popcorn karamel manis gurih.",
+    "image": "/images/popcorn-latte.jpg",
+    "variants": [],
+    "tags": ["creamy", "manis", "dingin"],
+    "flavorProfile": [
+      { "label": "Creamy", "value": 80 },
+      { "label": "Manis", "value": 80 },
+      { "label": "Aromatik", "value": 75 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "vanilla-latte",
+    "name": "Vanilla Latte",
+    "category": "Kopi",
+    "price": 18000,
+    "shortDesc": "Espresso, susu rasa vanilla.",
+    "composition": "Espresso lembut, susu segar dingin, dan sirup vanilla aromatik.",
+    "image": "/images/vanilla-latte.jpg",
+    "variants": [],
+    "tags": ["creamy", "manis", "dingin"],
+    "flavorProfile": [
+      { "label": "Creamy", "value": 85 },
+      { "label": "Manis", "value": 75 },
+      { "label": "Aromatik", "value": 80 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "lecicoff",
+    "name": "Lecicoff",
+    "category": "Kopi",
+    "price": 18000,
+    "shortDesc": "Kopi, soda, dan sirup leci.",
+    "composition": "Espresso segar, air soda berkarbonasi, dan sirup leci manis asam menyegarkan.",
+    "image": "/images/lecicoff.jpg",
+    "variants": [],
+    "tags": ["segar", "dingin", "ringan", "manis"],
+    "flavorProfile": [
+      { "label": "Segar", "value": 95 },
+      { "label": "Manis", "value": 65 },
+      { "label": "Aromatik", "value": 80 }
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": "butterscotch",
+    "name": "Butterscotch",
+    "category": "Kopi",
+    "price": 20000,
+    "shortDesc": "Espresso, susu rasa butterscotch.",
+    "composition": "Espresso house blend, susu segar creamy, dan saus butterscotch karamel lembut.",
+    "image": "/images/butterscotch.jpg",
+    "variants": [],
+    "tags": ["creamy", "manis", "dingin"],
+    "flavorProfile": [
+      { "label": "Creamy", "value": 90 },
+      { "label": "Manis", "value": 85 },
+      { "label": "Aromatik", "value": 80 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "double-ice-shaken",
+    "name": "Double Ice Shaken",
+    "category": "Kopi",
+    "price": 20000,
+    "shortDesc": "Espresso on the rock, madu, dan vanilla foam.",
+    "composition": "Double espresso dikocok dingin dengan es batu, madu murni, dan lapisan vanilla foam lembut.",
+    "image": "/images/double-ice-shaken.jpg",
+    "variants": [],
+    "tags": ["segar", "creamy", "dingin", "manis"],
+    "flavorProfile": [
+      { "label": "Aromatik", "value": 90 },
+      { "label": "Creamy", "value": 75 },
+      { "label": "Manis", "value": 70 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "thai-tea",
+    "name": "Thai Tea",
+    "category": "Non-Kopi",
+    "price": 16000,
+    "shortDesc": "Teh khas Thailand dengan susu creamy.",
+    "composition": "Seduhan teh hitam khas Thailand beraroma rempah, susu evaporasi, dan susu kental manis.",
+    "image": "/images/thai-tea.jpg",
+    "variants": [],
+    "tags": ["non-kopi", "creamy", "manis", "dingin"],
+    "flavorProfile": [
+      { "label": "Creamy", "value": 85 },
+      { "label": "Manis", "value": 80 },
+      { "label": "Aromatik", "value": 85 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "hot-chocolate",
+    "name": "Hot Chocolate",
+    "category": "Non-Kopi",
+    "price": 18000,
+    "shortDesc": "Coklat susu hangat.",
+    "composition": "Bubuk cokelat premium dan susu segar dipanaskan hingga creamy dan menghangatkan.",
+    "image": "/images/hot-chocolate.jpg",
+    "variants": [],
+    "tags": ["non-kopi", "hangat", "creamy", "manis"],
+    "flavorProfile": [
+      { "label": "Creamy", "value": 90 },
+      { "label": "Manis", "value": 80 },
+      { "label": "Aromatik", "value": 75 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "ice-chocolate",
+    "name": "Ice Chocolate",
+    "category": "Non-Kopi",
+    "price": 16000,
+    "shortDesc": "Es coklat susu.",
+    "composition": "Cokelat premium dan susu segar dingin disajikan dengan es batu.",
+    "image": "/images/ice-chocolate.jpg",
+    "variants": [],
+    "tags": ["non-kopi", "dingin", "creamy", "manis"],
+    "flavorProfile": [
+      { "label": "Creamy", "value": 85 },
+      { "label": "Manis", "value": 80 },
+      { "label": "Aromatik", "value": 70 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "banana-milk",
+    "name": "Banana Milk",
+    "category": "Non-Kopi",
+    "price": 16000,
+    "shortDesc": "Susu rasa pisang.",
+    "composition": "Susu segar dingin berpadu sirup pisang manis lembut.",
+    "image": "/images/banana-milk.jpg",
+    "variants": [],
+    "tags": ["non-kopi", "creamy", "manis", "dingin"],
+    "flavorProfile": [
+      { "label": "Manis", "value": 85 },
+      { "label": "Creamy", "value": 85 },
+      { "label": "Aromatik", "value": 75 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "matcha",
+    "name": "Matcha",
+    "category": "Non-Kopi",
+    "price": 18000,
+    "shortDesc": "Susu rasa matcha.",
+    "composition": "Bubuk matcha autentik berpadu susu segar dingin yang lembut.",
+    "image": "/images/matcha.jpg",
+    "variants": [],
+    "tags": ["non-kopi", "creamy", "dingin", "ringan"],
+    "flavorProfile": [
+      { "label": "Creamy", "value": 85 },
+      { "label": "Aromatik", "value": 85 },
+      { "label": "Manis", "value": 60 }
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": "es-bandung",
+    "name": "Es Bandung",
+    "category": "Non-Kopi",
+    "price": 10000,
+    "shortDesc": "Susu, sirup, dan jelly cincau.",
+    "composition": "Susu dingin, sirup mawar manis, dan potongan jelly cincau kenyal menyegarkan.",
+    "image": "/images/es-bandung.jpg",
+    "variants": [],
+    "tags": ["non-kopi", "manis", "segar", "dingin", "creamy"],
+    "flavorProfile": [
+      { "label": "Manis", "value": 85 },
+      { "label": "Creamy", "value": 75 },
+      { "label": "Segar", "value": 80 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "teh-jawara",
+    "name": "Teh Jawara",
+    "category": "Non-Kopi",
+    "price": 5000,
+    "shortDesc": "Es teh manis ala jawara.",
+    "composition": "Seduhan teh melati racikan khas Cafe Jawara dengan gula dan es batu.",
+    "image": "/images/teh-jawara.jpg",
+    "variants": [],
+    "tags": ["non-kopi", "segar", "ringan", "manis", "dingin"],
+    "flavorProfile": [
+      { "label": "Segar", "value": 90 },
+      { "label": "Manis", "value": 70 },
+      { "label": "Aromatik", "value": 75 }
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": "seruni",
+    "name": "Seruni",
+    "category": "Non-Kopi",
+    "price": 7000,
+    "shortDesc": "Sereh, jahe, jeruk nipis, tersedia Hot/Ice.",
+    "composition": "Racikan tradisional sereh segar, jahe hangat, dan perasan jeruk nipis.",
+    "image": "/images/seruni.jpg",
+    "variants": ["Hot", "Ice"],
+    "tags": ["non-kopi", "segar", "hangat", "dingin", "ringan", "tidak-manis"],
+    "flavorProfile": [
+      { "label": "Aromatik", "value": 90 },
+      { "label": "Segar", "value": 85 },
+      { "label": "Manis", "value": 30 }
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "teh-leci",
+    "name": "Teh Leci",
+    "category": "Non-Kopi",
+    "price": 12000,
+    "shortDesc": "Es teh rasa leci dengan buah leci.",
+    "composition": "Seduhan teh segar dingin, sirup leci, dan potongan buah leci asli.",
+    "image": "/images/teh-leci.jpg",
+    "variants": [],
+    "tags": ["non-kopi", "segar", "manis", "dingin", "ringan"],
+    "flavorProfile": [
+      { "label": "Segar", "value": 90 },
+      { "label": "Manis", "value": 75 },
+      { "label": "Aromatik", "value": 75 }
+    ],
+    "isFeatured": false
+  }
+]

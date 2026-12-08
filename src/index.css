@@ -1,3 +1,5 @@
 @import "tailwindcss";
 
-/* UI/UX Lead dapat menambahkan token global melalui @theme setelah review desain. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* UI/UX Lead dan Frontend B dapat menambahkan token global melalui @theme di bawah ini. */
