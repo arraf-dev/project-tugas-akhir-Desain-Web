@@ -14,15 +14,15 @@ export default function MainLayout() {
   }, [pathname, closeDrawer])
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface-light text-ink-primary dark:bg-surface-dark dark:text-[#f5efe6]">
+    <div className="flex min-h-screen flex-col bg-surface-light text-ink-primary transition-colors dark:bg-surface-dark dark:text-stone-100">
       <a
-        href="#konten-utama"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-4 focus:z-50 focus:rounded focus:bg-surface-card focus:px-3 focus:py-2 focus:text-ink-primary dark:focus:bg-surface-dark-card dark:focus:text-[#f5efe6]"
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Lewati ke konten utama
       </a>
       <Navbar />
-      <main id="konten-utama" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
         <Outlet />
       </main>
       <Footer />
