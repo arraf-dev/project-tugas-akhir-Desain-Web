@@ -1,5 +1,6 @@
 import { CAFE_CHANNELS, CAFE_INFO } from '../utils/cafeInfo.js'
 import { useTheme } from '../hooks/useTheme.js'
+import { RiDiscussFill  } from 'react-icons/ri'
 
 export default function FloatingChatBarista() {
   const { isChatOpen, toggleChat, closeChat } = useTheme()
@@ -54,6 +55,7 @@ export default function FloatingChatBarista() {
         aria-expanded={isChatOpen}
         className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-primary px-4 text-sm font-medium text-white shadow-md hover:bg-brand-primary/90 dark:bg-brand-secondary dark:text-surface-dark dark:hover:bg-brand-secondary/90"
       >
+        <RiDiscussFill />
         <span>Chat Barista</span>
       </button>
     </div>
