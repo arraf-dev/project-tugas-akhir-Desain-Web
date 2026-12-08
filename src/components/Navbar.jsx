@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { RiCloseLine, RiMenuLine, RiSunFill, RiMoonFill } from 'react-icons/ri'
 import { Link, NavLink } from 'react-router-dom'
 import { useCart } from '../hooks/useCart.js'
 import { useTheme } from '../hooks/useTheme.js'
@@ -74,16 +75,15 @@ export default function Navbar() {
             aria-label={darkMode ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
             className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-sm text-ink-muted hover:bg-black/5 sm:size-10 dark:text-stone-300 dark:hover:bg-white/10"
           >
-            {darkMode ? '☀' : '☾'}
+            {darkMode ? <RiSunFill aria-hidden="true" className="size-4"/> : <RiMoonFill aria-hidden="true" className="size-4"/>}
           </button>
 
           <Link
             to="/cart"
             aria-label={`Pesan Sekarang, ${totalItems} item di keranjang`}
-            className="inline-flex min-h-10 shrink-0 items-center rounded-full bg-brand-primary px-2 text-xs font-semibold text-white transition-colors hover:bg-brand-primary/90 sm:px-4 sm:text-sm"
+            className="hidden min-h-10 shrink-0 items-center rounded-full bg-brand-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-primary/90 md:inline-flex"
           >
-            <span className="sm:hidden">Pesan</span>
-            <span className="hidden sm:inline">Pesan Sekarang</span>
+            Pesan Sekarang
           </Link>
 
           <button
@@ -91,10 +91,12 @@ export default function Navbar() {
             onClick={toggleDrawer}
             aria-expanded={isDrawerOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label="Buka menu navigasi"
-            className="inline-flex min-h-10 shrink-0 items-center rounded-full px-2 text-xs font-medium text-ink-primary hover:bg-black/5 md:hidden sm:px-3 dark:text-white dark:hover:bg-white/10"
+            aria-label={isDrawerOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-ful text-ink-primary hover:bg-black/5 md:hidden dark:text-white dark:hover:bg-white/10"
           >
-            {isDrawerOpen ? 'Tutup' : 'Menu'}
+            {isDrawerOpen
+              ? <RiCloseLine aria-hidden="true" className="size-6" />
+              : <RiMenuLine aria-hidden="true" className="size-6" />}
           </button>
         </div>
       </div>
@@ -126,6 +128,14 @@ export default function Navbar() {
               </NavLink>
             )}
           </nav>
+          <Link
+            to="/cart"
+            onClick={closeDrawer}
+            aria-label={`Pesan Sekarang, ${totalItems} item di keranjang`}
+            className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brand-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-primary/90 md:hidden"
+          >
+            Pesan Sekarang
+          </Link>
         </div>
       )}
       </header>
