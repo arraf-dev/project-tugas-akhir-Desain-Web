@@ -1,5 +1,5 @@
 export const CAFE_INFO = {
-  name: 'Cafe Jawara FT UNY',
+  name: 'Kunjungi Cafe Kampus Kami',
   tagline: 'Coffee & Eatery di Lingkungan Fakultas Teknik UNY',
   address: 'Kompleks Fakultas Teknik Universitas Negeri Yogyakarta, Karangmalang, Depok, Sleman, Yogyakarta',
   hoursLabel: '08.00–21.00 WIB',
@@ -16,7 +16,7 @@ export const CAFE_CHANNELS = {
   instagram: 'https://www.instagram.com/cafe.jawara/',
   instagramHandle: '@cafe.jawara',
   gofood: 'https://gofood.co.id/sleman/restaurant/cafe-jawara-ft-uny-bc7e3b8d-14e1-4f36-8eb7-b9643640dd15',
-  googleMaps: 'https://maps.google.com/?q=Fakultas+Teknik+Universitas+Negeri+Yogyakarta',
+  googleMaps: 'https://maps.app.goo.gl/iRS35yWwGBKH9RaT8',
 }
 
 export const CAFE_FACILITIES = [
