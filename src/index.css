@@ -235,3 +235,45 @@
   background-color: rgb(198 124 78 / 20%);
   color: #fde68a;
 }
+
+:root {
+  --skeleton-animation: shimmer;
+}
+
+.dark {
+  --skeleton-animation: pulse;
+}
+
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.skeleton-box {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 55%), transparent);
+  animation: skeleton-shimmer 1.6s infinite;
+}
+
+.dark .skeleton-box {
+  animation: skeleton-pulse 1.8s ease-in-out infinite;
+}
+
+.dark .skeleton-box::after {
+  display: none;
+}

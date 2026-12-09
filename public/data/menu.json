@@ -6,7 +6,7 @@
     "price": 23000,
     "shortDesc": "Bakmi khas Cafe Jawara dengan pilihan penyajian goreng atau rebus.",
     "composition": "Mie telur kenyal, suwiran ayam, telur, sayuran segar, dan bumbu rempah khas Cafe Jawara.",
-    "image": "/images/bakmi-jawara.jpg",
+    "image": "/images/bakmi-jawara.webp",
     "variants": ["Goreng", "Rebus"],
     "tags": ["hangat", "gurih", "tidak-manis"],
     "flavorProfile": [
@@ -23,7 +23,7 @@
     "price": 15000,
     "shortDesc": "Mie chili oil, ayam cincang, dan pakcoy.",
     "composition": "Mie kenyal berlapis chili oil aromatik, topping ayam cincang berbumbu, dan pakcoy segar.",
-    "image": "/images/mie-chili-oil.jpg",
+    "image": "/images/mie-chili-oil.webp",
     "variants": [],
     "tags": ["hangat", "gurih", "pedas", "tidak-manis"],
     "flavorProfile": [
@@ -40,7 +40,7 @@
     "price": 18000,
     "shortDesc": "Ayam krispi, sambal jawara, nasi daun jeruk.",
     "composition": "Nasi daun jeruk wangi, potongan ayam krispi renyah, dan sambal khas Jawara.",
-    "image": "/images/rice-bowl-jawara.jpg",
+    "image": "/images/rice-bowl-jawara.webp",
     "variants": [],
     "tags": ["hangat", "gurih", "pedas", "tidak-manis"],
     "flavorProfile": [
@@ -57,7 +57,7 @@
     "price": 18000,
     "shortDesc": "Ayam bakar, nasi, dan sambal.",
     "composition": "Nasi putih hangat, potongan ayam bakar bumbu manis gurih, lalapan segar, dan sambal.",
-    "image": "/images/rice-bowl-ayam-bakar.jpg",
+    "image": "/images/rice-bowl-ayam-bakar.webp",
     "variants": [],
     "tags": ["hangat", "gurih", "manis"],
     "flavorProfile": [
@@ -74,7 +74,7 @@
     "price": 18000,
     "shortDesc": "Ayam krispi, saus salted egg, nasi, dan sambal matah.",
     "composition": "Nasi putih hangat, ayam krispi, siraman saus telur asin creamy, dan sambal matah segar.",
-    "image": "/images/rice-bowl-salted-egg-chicken.jpg",
+    "image": "/images/rice-bowl-salted-egg-chicken.webp",
     "variants": [],
     "tags": ["creamy", "gurih", "hangat"],
     "flavorProfile": [
@@ -91,7 +91,7 @@
     "price": 18000,
     "shortDesc": "Sate taichan, nasi, dan sambal.",
     "composition": "Nasi putih hangat, potongan sate ayam taichan panggang gurih, dan sambal taichan pedas.",
-    "image": "/images/rice-bowl-taichan.jpg",
+    "image": "/images/rice-bowl-taichan.webp",
     "variants": [],
     "tags": ["hangat", "pedas", "ringan", "tidak-manis"],
     "flavorProfile": [
@@ -108,7 +108,7 @@
     "price": 18000,
     "shortDesc": "Ayam katsu, nasi, dan salad.",
     "composition": "Nasi putih hangat, ayam katsu renyah berlapis tepung roti, dan salad sayur dengan dressing.",
-    "image": "/images/rice-bowl-katsu.jpg",
+    "image": "/images/rice-bowl-katsu.webp",
     "variants": [],
     "tags": ["hangat", "gurih", "tidak-manis"],
     "flavorProfile": [
@@ -125,7 +125,7 @@
     "price": 12000,
     "shortDesc": "Pempek goreng renyah dengan kuah cuko dan potongan timun.",
     "composition": "Pempek ikan pilihan, kuah cuko asam manis pedas, dan irisan timun segar.",
-    "image": "/images/pempek.jpg",
+    "image": "/images/pempek.webp",
     "variants": [],
     "tags": ["gurih", "hangat", "segar"],
     "flavorProfile": [
@@ -142,7 +142,7 @@
     "price": 10000,
     "shortDesc": "Kentang goreng renyah gurih cocok untuk teman nongkrong.",
     "composition": "Kentang potong shoestring digoreng keemasan dengan taburan garam gurih dan saus cocol.",
-    "image": "/images/french-fries.jpg",
+    "image": "/images/french-fries.webp",
     "variants": [],
     "tags": ["ringan", "gurih", "tidak-manis"],
     "flavorProfile": [
@@ -158,7 +158,7 @@
     "price": 10000,
     "shortDesc": "Cireng renyah isi 5 pcs dengan sambal rujak.",
     "composition": "5 potong aci goreng renyah di luar kenyal di dalam, disajikan dengan bumbu rujak manis pedas.",
-    "image": "/images/cireng.jpg",
+    "image": "/images/cireng.webp",
     "variants": [],
     "tags": ["ringan", "gurih", "hangat"],
     "flavorProfile": [
@@ -175,7 +175,7 @@
     "price": 8000,
     "shortDesc": "Pisang goreng hangat isi 4 pcs.",
     "composition": "4 potong pisang pilihan berbalut adonan tepung renyah, digoreng hangat.",
-    "image": "/images/pisang-goreng.jpg",
+    "image": "/images/pisang-goreng.webp",
     "variants": [],
     "tags": ["manis", "hangat", "ringan"],
     "flavorProfile": [
@@ -192,7 +192,7 @@
     "price": 8000,
     "shortDesc": "Tempe mendoan hangat isi 3 pcs dengan sambal kecap.",
     "composition": "3 potong tempe tipis berbalut tepung berbumbu daun bawang dan ketumbar, disajikan dengan sambal kecap.",
-    "image": "/images/mendoan.jpg",
+    "image": "/images/mendoan.webp",
     "variants": [],
     "tags": ["hangat", "gurih", "ringan", "tidak-manis"],
     "flavorProfile": [
@@ -209,7 +209,7 @@
     "price": 10000,
     "shortDesc": "Tahu bakso gurih isi 3 pcs.",
     "composition": "3 potong tahu goreng berisi adonan daging bakso gurih lembut, disajikan hangat.",
-    "image": "/images/tahu-bakso.jpg",
+    "image": "/images/tahu-bakso.webp",
     "variants": [],
     "tags": ["hangat", "gurih", "tidak-manis"],
     "flavorProfile": [
@@ -225,7 +225,7 @@
     "price": 14000,
     "shortDesc": "Espresso house blend dan air mineral, tersedia Hot/Ice.",
     "composition": "Double shot espresso pilihan dan air mineral tanpa tambahan gula.",
-    "image": "/images/americano.jpg",
+    "image": "/images/americano.webp",
     "variants": ["Hot", "Ice"],
     "tags": ["ringan", "tidak-manis", "hangat", "dingin"],
     "flavorProfile": [
@@ -242,7 +242,7 @@
     "price": 18000,
     "shortDesc": "Espresso lembut berpadu susu segar, tersedia Hot/Ice.",
     "composition": "Espresso house blend dan susu segar steamed atau dingin dengan tekstur creamy seimbang.",
-    "image": "/images/latte.jpg",
+    "image": "/images/latte.webp",
     "variants": ["Hot", "Ice"],
     "tags": ["creamy", "hangat", "dingin", "tidak-manis"],
     "flavorProfile": [
@@ -259,7 +259,7 @@
     "price": 15000,
     "shortDesc": "Espresso, susu, dan sirup gula aren.",
     "composition": "Espresso signature Cafe Jawara, susu segar creamy, dan sirup gula aren pilihan dengan es batu.",
-    "image": "/images/kopi-jawara.jpg",
+    "image": "/images/kopi-jawara.webp",
     "variants": [],
     "tags": ["creamy", "manis", "dingin"],
     "flavorProfile": [
@@ -276,7 +276,7 @@
     "price": 18000,
     "shortDesc": "Espresso, susu rasa popcorn.",
     "composition": "Espresso house blend, susu segar, dan sirup popcorn karamel manis gurih.",
-    "image": "/images/popcorn-latte.jpg",
+    "image": "/images/popcorn-latte.webp",
     "variants": [],
     "tags": ["creamy", "manis", "dingin"],
     "flavorProfile": [
@@ -293,7 +293,7 @@
     "price": 18000,
     "shortDesc": "Espresso, susu rasa vanilla.",
     "composition": "Espresso lembut, susu segar dingin, dan sirup vanilla aromatik.",
-    "image": "/images/vanilla-latte.jpg",
+    "image": "/images/vanilla-latte.webp",
     "variants": [],
     "tags": ["creamy", "manis", "dingin"],
     "flavorProfile": [
@@ -310,7 +310,7 @@
     "price": 18000,
     "shortDesc": "Kopi, soda, dan sirup leci.",
     "composition": "Espresso segar, air soda berkarbonasi, dan sirup leci manis asam menyegarkan.",
-    "image": "/images/lecicoff.jpg",
+    "image": "/images/lecicoff.webp",
     "variants": [],
     "tags": ["segar", "dingin", "ringan", "manis"],
     "flavorProfile": [
@@ -327,7 +327,7 @@
     "price": 20000,
     "shortDesc": "Espresso, susu rasa butterscotch.",
     "composition": "Espresso house blend, susu segar creamy, dan saus butterscotch karamel lembut.",
-    "image": "/images/butterscotch.jpg",
+    "image": "/images/butterscotch.webp",
     "variants": [],
     "tags": ["creamy", "manis", "dingin"],
     "flavorProfile": [
@@ -344,7 +344,7 @@
     "price": 20000,
     "shortDesc": "Espresso on the rock, madu, dan vanilla foam.",
     "composition": "Double espresso dikocok dingin dengan es batu, madu murni, dan lapisan vanilla foam lembut.",
-    "image": "/images/double-ice-shaken.jpg",
+    "image": "/images/double-ice-shaken.webp",
     "variants": [],
     "tags": ["segar", "creamy", "dingin", "manis"],
     "flavorProfile": [
@@ -361,7 +361,7 @@
     "price": 16000,
     "shortDesc": "Teh khas Thailand dengan susu creamy.",
     "composition": "Seduhan teh hitam khas Thailand beraroma rempah, susu evaporasi, dan susu kental manis.",
-    "image": "/images/thai-tea.jpg",
+    "image": "/images/thai-tea.webp",
     "variants": [],
     "tags": ["non-kopi", "creamy", "manis", "dingin"],
     "flavorProfile": [
@@ -378,7 +378,7 @@
     "price": 18000,
     "shortDesc": "Coklat susu hangat.",
     "composition": "Bubuk cokelat premium dan susu segar dipanaskan hingga creamy dan menghangatkan.",
-    "image": "/images/hot-chocolate.jpg",
+    "image": "/images/hot-chocolate.webp",
     "variants": [],
     "tags": ["non-kopi", "hangat", "creamy", "manis"],
     "flavorProfile": [
@@ -395,7 +395,7 @@
     "price": 16000,
     "shortDesc": "Es coklat susu.",
     "composition": "Cokelat premium dan susu segar dingin disajikan dengan es batu.",
-    "image": "/images/ice-chocolate.jpg",
+    "image": "/images/ice-chocolate.webp",
     "variants": [],
     "tags": ["non-kopi", "dingin", "creamy", "manis"],
     "flavorProfile": [
@@ -412,7 +412,7 @@
     "price": 16000,
     "shortDesc": "Susu rasa pisang.",
     "composition": "Susu segar dingin berpadu sirup pisang manis lembut.",
-    "image": "/images/banana-milk.jpg",
+    "image": "/images/banana-milk.webp",
     "variants": [],
     "tags": ["non-kopi", "creamy", "manis", "dingin"],
     "flavorProfile": [
@@ -429,7 +429,7 @@
     "price": 18000,
     "shortDesc": "Susu rasa matcha.",
     "composition": "Bubuk matcha autentik berpadu susu segar dingin yang lembut.",
-    "image": "/images/matcha.jpg",
+    "image": "/images/matcha.webp",
     "variants": [],
     "tags": ["non-kopi", "creamy", "dingin", "ringan"],
     "flavorProfile": [
@@ -446,7 +446,7 @@
     "price": 10000,
     "shortDesc": "Susu, sirup, dan jelly cincau.",
     "composition": "Susu dingin, sirup mawar manis, dan potongan jelly cincau kenyal menyegarkan.",
-    "image": "/images/es-bandung.jpg",
+    "image": "/images/es-bandung.webp",
     "variants": [],
     "tags": ["non-kopi", "manis", "segar", "dingin", "creamy"],
     "flavorProfile": [
@@ -463,7 +463,7 @@
     "price": 5000,
     "shortDesc": "Es teh manis ala jawara.",
     "composition": "Seduhan teh melati racikan khas Cafe Jawara dengan gula dan es batu.",
-    "image": "/images/teh-jawara.jpg",
+    "image": "/images/teh-jawara.webp",
     "variants": [],
     "tags": ["non-kopi", "segar", "ringan", "manis", "dingin"],
     "flavorProfile": [
@@ -480,7 +480,7 @@
     "price": 7000,
     "shortDesc": "Sereh, jahe, jeruk nipis, tersedia Hot/Ice.",
     "composition": "Racikan tradisional sereh segar, jahe hangat, dan perasan jeruk nipis.",
-    "image": "/images/seruni.jpg",
+    "image": "/images/seruni.webp",
     "variants": ["Hot", "Ice"],
     "tags": ["non-kopi", "segar", "hangat", "dingin", "ringan", "tidak-manis"],
     "flavorProfile": [
@@ -497,7 +497,7 @@
     "price": 12000,
     "shortDesc": "Es teh rasa leci dengan buah leci.",
     "composition": "Seduhan teh segar dingin, sirup leci, dan potongan buah leci asli.",
-    "image": "/images/teh-leci.jpg",
+    "image": "/images/teh-leci.webp",
     "variants": [],
     "tags": ["non-kopi", "segar", "manis", "dingin", "ringan"],
     "flavorProfile": [
