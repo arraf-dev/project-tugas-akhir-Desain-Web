@@ -47,7 +47,7 @@ export default function Contact() {
                 title="Peta lokasi Cafe Jawara FT UNY"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3521.8834885966544!2d110.38654373211995!3d-7.7706727745710396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a590014fdfecd%3A0x3830598bb8ad3b16!2sCafe%20Jawara%20FT%20UNY!5e0!3m2!1sid!2sid!4v1796817774805!5m2!1sid!2sid"
                 width="640"
-                height="160"
+                height="210"
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="strict-origin-when-cross-origin"

@@ -3,8 +3,31 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../hooks/useCart.js'
 import { useMenu } from '../hooks/useMenu.js'
 import { CAFE_CHANNELS, ORDER_AREAS, PAYMENT_METHODS, formatRupiah } from '../utils/cafeInfo.js'
-import { getFeaturedMenu } from '../utils/menu.js'
+import { getFeaturedMenu, resolveAssetUrl } from '../utils/menu.js'
 import { validateCheckout } from '../utils/validation.js'
+
+function CartItemImage({ item }) {
+  const [imageError, setImageError] = useState(false)
+  const imageUrl = resolveAssetUrl(item.image)
+
+  return (
+    <div className="size-16 shrink-0 overflow-hidden rounded-2xl bg-surface-light sm:size-24 dark:bg-surface-dark">
+      {imageUrl && !imageError ? (
+        <img
+          src={imageUrl}
+          alt={item.name}
+          loading="lazy"
+          onError={() => setImageError(true)}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <div className="flex h-full items-center justify-center px-2 text-center text-[10px] text-ink-muted dark:text-[#b5a8a0]">
+          Foto menu belum tersedia
+        </div>
+      )}
+    </div>
+  )
+}
 
 export default function Cart() {
   const navigate = useNavigate()
@@ -84,15 +107,6 @@ export default function Cart() {
             Total {totalItems} item · <span className="font-semibold text-brand-primary dark:text-brand-secondary">{formatRupiah(totalPrice)}</span>
           </p>
         </div>
-        {cartItems.length > 0 && (
-          <button
-            type="button"
-            onClick={onClearCart}
-            className="inline-flex min-h-10 items-center rounded-lg border border-red-300 px-3.5 text-xs font-semibold text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300"
-          >
-            Hapus Semua
-          </button>
-        )}
       </header>
 
       <div className="grid gap-8 lg:grid-cols-12">
@@ -108,60 +122,82 @@ export default function Cart() {
               </Link>
             </div>
           ) : (
-            <ul className="space-y-3">
-              {cartItems.map(item => (
-                <li
-                  key={item.cartKey}
-                  className="rounded-xl border border-ink-muted/20 bg-surface-card p-4 dark:border-white/10 dark:bg-surface-dark-card"
+            <div className="rounded-2xl border border-ink-muted/20 bg-surface-card p-5 dark:border-white/10 dark:bg-surface-dark-card sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-lg font-bold">Daftar Pesanan Kamu</h2>
+                <button
+                  type="button"
+                  onClick={onClearCart}
+                  className="inline-flex min-h-9 items-center rounded-lg px-2 text-xs font-medium text-ink-muted hover:bg-brand-secondary/10 hover:text-ink-primary dark:text-[#b5a8a0] dark:hover:bg-white/10 dark:hover:text-[#FBF9F6]"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <h2 className="font-semibold">
-                        {item.name}
-                        {item.variant ? ` (${item.variant})` : ''}
-                      </h2>
-                      <p className="text-xs text-ink-muted dark:text-[#b5a8a0]">
-                        {item.category} · {formatRupiah(item.price)}
-                      </p>
-                    </div>
+                  Hapus Semua
+                </button>
+              </div>
 
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => onUpdateQty(item.cartKey, -1)}
-                        aria-label={`Kurangi jumlah ${item.name}`}
-                        className="inline-flex min-h-9 min-w-9 items-center justify-center rounded border border-ink-muted/30 text-sm font-bold hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10"
-                      >
-                        -
-                      </button>
-                      <span className="min-w-6 text-center text-sm font-semibold">{item.qty}</span>
-                      <button
-                        type="button"
-                        onClick={() => onUpdateQty(item.cartKey, 1)}
-                        aria-label={`Tambah jumlah ${item.name}`}
-                        className="inline-flex min-h-9 min-w-9 items-center justify-center rounded border border-ink-muted/30 text-sm font-bold hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
+              <ul className="mt-4 divide-y divide-ink-muted/20 dark:divide-white/10">
+                {cartItems.map(item => (
+                  <li
+                    key={item.cartKey}
+                    className="grid grid-cols-[4rem_minmax(0,1fr)] gap-3 py-5 first:pt-0 last:pb-0 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-4"
+                  >
+                    <CartItemImage item={item} />
 
-                  <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <input
-                      type="text"
-                      value={item.note}
-                      onChange={event => onUpdateNote(item.cartKey, event.target.value)}
-                      placeholder="Tambahkan catatan item..."
-                      aria-label={`Catatan untuk ${item.name}`}
-                      className="min-h-9 flex-1 rounded border border-ink-muted/30 bg-surface-light px-2.5 text-xs dark:border-white/15 dark:bg-surface-dark"
-                    />
-                    <span className="text-sm font-semibold text-brand-primary dark:text-brand-secondary">
-                      {formatRupiah(item.price * item.qty)}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-semibold tracking-wide text-ink-muted uppercase dark:text-[#b5a8a0]">
+                            {item.category}
+                          </p>
+                          <h3 className="mt-0.5 font-semibold">{item.name}</h3>
+                          <p className="text-sm font-semibold text-brand-primary dark:text-brand-secondary">
+                            {formatRupiah(item.price)}
+                          </p>
+                          {item.variant && (
+                            <span className="mt-2 inline-flex rounded-full bg-brand-primary px-3 py-1 text-[11px] font-medium text-white dark:bg-brand-secondary dark:text-surface-dark">
+                              {item.variant}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="inline-flex shrink-0 items-center gap-1 rounded-full border border-ink-muted/20 p-1 dark:border-white/10">
+                          <button
+                            type="button"
+                            onClick={() => onUpdateQty(item.cartKey, -1)}
+                            aria-label={`Kurangi jumlah ${item.name}`}
+                            className="inline-flex size-7 items-center justify-center rounded-full bg-surface-light text-sm font-bold hover:bg-brand-secondary/15 dark:bg-surface-dark dark:hover:bg-white/10"
+                          >
+                            −
+                          </button>
+                          <span className="min-w-5 text-center text-xs font-semibold">{item.qty}</span>
+                          <button
+                            type="button"
+                            onClick={() => onUpdateQty(item.cartKey, 1)}
+                            aria-label={`Tambah jumlah ${item.name}`}
+                            className="inline-flex size-7 items-center justify-center rounded-full bg-brand-primary text-sm font-bold text-white hover:bg-brand-primary/90 dark:bg-brand-secondary dark:text-surface-dark"
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        <input
+                          type="text"
+                          value={item.note}
+                          onChange={event => onUpdateNote(item.cartKey, event.target.value)}
+                          placeholder="Catatan untuk menu ini..."
+                          aria-label={`Catatan untuk ${item.name}`}
+                          className="min-h-10 min-w-0 flex-1 rounded-full border border-ink-muted/25 bg-surface-card px-3.5 text-xs dark:border-white/15 dark:bg-surface-dark"
+                        />
+                        <span className="whitespace-nowrap text-sm font-semibold text-brand-primary dark:text-brand-secondary">
+                          {formatRupiah(item.price * item.qty)}
+                        </span>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
 
           {quickRecommendations.length > 0 && (

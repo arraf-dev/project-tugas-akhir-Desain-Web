@@ -12,7 +12,7 @@ const navLinks = [
 ]
 
 export default function Navbar() {
-  const { totalItems, activeOrder } = useCart()
+  const { totalItems } = useCart()
   const { darkMode, toggleDarkMode, isDrawerOpen, toggleDrawer, closeDrawer } = useTheme()
   const [isFloating, setIsFloating] = useState(false)
 
@@ -60,14 +60,6 @@ export default function Navbar() {
               {label}
             </NavLink>
           ))}
-          {activeOrder && (
-            <NavLink
-              to="/order-status"
-              className="inline-flex min-h-11 items-center rounded px-3 text-sm underline-offset-4 hover:text-brand-secondary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current=page]:font-semibold aria-[current=page]:text-brand-primary aria-[current=page]:underline"
-            >
-              Status Pesanan
-            </NavLink>
-          )}
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
@@ -120,15 +112,6 @@ export default function Navbar() {
                 {label}
               </NavLink>
             ))}
-            {activeOrder && (
-              <NavLink
-                to="/order-status"
-                onClick={closeDrawer}
-                className="inline-flex min-h-11 items-center rounded px-3 text-sm aria-[current=page]:bg-brand-secondary/15 aria-[current=page]:font-semibold aria-[current=page]:text-brand-primary dark:aria-[current=page]:bg-brand-secondary/20 dark:aria-[current=page]:text-brand-secondary"
-              >
-                Status Pesanan ({activeOrder.orderCode})
-              </NavLink>
-            )}
           </nav>
           <Link
             to="/cart"
