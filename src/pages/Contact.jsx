@@ -3,7 +3,7 @@ import { useCart } from '../hooks/useCart.js'
 import { useFeedbackForm } from '../hooks/useFeedbackForm.js'
 import { useOperationalStatus } from '../hooks/useOperationalStatus.js'
 import { CAFE_CHANNELS, CAFE_INFO, getSeatAvailability } from '../utils/cafeInfo.js'
-import { RiWhatsappLine, RiInstagramLine, RiCupFill, RiArrowRightLine, RiArrowRightUpLine  } from 'react-icons/ri'
+import { RiWhatsappLine, RiInstagramLine, RiArrowRightUpLine } from 'react-icons/ri'
 
 
 export default function Contact() {

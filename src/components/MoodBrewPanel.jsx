@@ -5,6 +5,7 @@ import { resolveAssetUrl } from '../utils/menu.js'
 import { MOOD_PREFERENCES, MOOD_TRANSPARENCY_NOTE } from '../utils/moodBrew.js'
 
 const MAX_MOOD_LENGTH = 500
+const RECOMMENDATIONS_PER_VIEW = 3
 
 function RecommendationThumb({ item }) {
   const [imageError, setImageError] = useState(false)
@@ -35,6 +36,8 @@ export default function MoodBrewPanel({
   activePreference,
   moodResult,
   recommendedProducts,
+  recommendationBatch = 0,
+  onCycleRecommendations,
   onSubmitMood,
   onChangePreference,
   onResetMood,
@@ -46,7 +49,15 @@ export default function MoodBrewPanel({
 
   const charCount = moodDraft.length
   const isOverLimit = charCount > MAX_MOOD_LENGTH
-  const topRecommendations = recommendedProducts.slice(0, 3)
+  const totalMatches = recommendedProducts.length
+  const totalBatches = Math.max(1, Math.ceil(totalMatches / RECOMMENDATIONS_PER_VIEW))
+  const safeBatch = totalMatches > 0 ? recommendationBatch % totalBatches : 0
+  const startIndex = safeBatch * RECOMMENDATIONS_PER_VIEW
+  const visibleRecommendations = recommendedProducts.slice(
+    startIndex,
+    startIndex + RECOMMENDATIONS_PER_VIEW,
+  )
+  const rangeEnd = Math.min(startIndex + visibleRecommendations.length, totalMatches)
 
   function handleTextChange(event) {
     const nextValue = event.target.value
@@ -253,10 +264,11 @@ export default function MoodBrewPanel({
                 </p>
               )}
 
-              {/* Daftar Menu Rekomendasi (Maksimal 3) */}
-              {topRecommendations.length > 0 ? (
-                <ul className="grid gap-3">
-                  {topRecommendations.map(item => {
+              {/* Daftar Menu Rekomendasi (3 per tampilan, bisa diputar ke menu cocok lainnya) */}
+              {visibleRecommendations.length > 0 ? (
+                <div className="space-y-3">
+                  <ul className="grid gap-3">
+                    {visibleRecommendations.map(item => {
                     const isJustAdded = addedItemId === item.id
                     return (
                       <li
@@ -323,7 +335,24 @@ export default function MoodBrewPanel({
                       </li>
                     )
                   })}
-                </ul>
+                  </ul>
+
+                  {totalMatches > RECOMMENDATIONS_PER_VIEW && onCycleRecommendations && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <p className="text-xs text-ink-muted dark:text-[#b5a8a0]">
+                        Menampilkan {startIndex + 1}–{rangeEnd} dari {totalMatches} menu cocok
+                      </p>
+                      <button
+                        type="button"
+                        onClick={onCycleRecommendations}
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-ink-muted/30 bg-surface-card px-3 text-xs font-semibold text-ink-primary transition-colors hover:border-brand-secondary/60 hover:bg-brand-secondary/10 dark:border-white/15 dark:bg-surface-dark-card dark:text-[#FBF9F6] dark:hover:bg-white/10"
+                      >
+                        <RiRefreshLine aria-hidden="true" className="size-3.5" />
+                        Lihat Rekomendasi Lainnya
+                      </button>
+                    </div>
+                  )}
+                </div>
               ) : (
                 <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-ink-muted/25 bg-surface-card/60 p-6 text-center dark:border-white/15 dark:bg-surface-dark-card/50">
                   <p className="text-sm font-medium text-ink-primary dark:text-[#FBF9F6]">

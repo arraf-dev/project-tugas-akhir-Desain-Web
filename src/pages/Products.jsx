@@ -140,6 +140,7 @@ export default function Products() {
   const [searchText, setSearchText] = useState('')
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [currentPage, setCurrentPage] = useState(1)
+  const [moodBatchIndex, setMoodBatchIndex] = useState(0)
   const menuSectionRef = useRef(null)
 
   const moodResult = useMemo(
@@ -154,8 +155,8 @@ export default function Products() {
 
   const recommendedProducts = useMemo(() => {
     if (!moodResult?.recommendedIds?.length) return []
-    const idSet = new Set(moodResult.recommendedIds)
-    return menu.filter(item => idSet.has(item.id))
+    const menuById = new Map(menu.map(item => [item.id, item]))
+    return moodResult.recommendedIds.map(id => menuById.get(id)).filter(Boolean)
   }, [moodResult, menu])
 
   const categoryCounts = useMemo(
@@ -204,11 +205,13 @@ export default function Products() {
 
   function onSubmitMood(text) {
     const trimmed = String(text ?? '').trim()
+    const isSameMood = trimmed === filterState.moodText && !filterState.preference
     setFilterState(prev => ({
       ...prev,
       moodText: trimmed,
       preference: null,
     }))
+    setMoodBatchIndex(prev => (isSameMood ? prev + 1 : 0))
     if (trimmed) {
       setSearchParams({ mood: trimmed })
     } else {
@@ -221,11 +224,17 @@ export default function Products() {
       ...prev,
       preference: prev.preference === prefKey ? null : prefKey,
     }))
+    setMoodBatchIndex(0)
+  }
+
+  function onCycleRecommendations() {
+    setMoodBatchIndex(prev => prev + 1)
   }
 
   function onResetMood() {
     setMoodDraft('')
     setFilterState(prev => ({ ...prev, moodText: '', preference: null }))
+    setMoodBatchIndex(0)
     setSearchParams({})
   }
 
@@ -241,6 +250,8 @@ export default function Products() {
         activePreference={filterState.preference}
         moodResult={moodResult}
         recommendedProducts={recommendedProducts}
+        recommendationBatch={moodBatchIndex}
+        onCycleRecommendations={onCycleRecommendations}
         onSubmitMood={onSubmitMood}
         onChangePreference={onChangePreference}
         onResetMood={onResetMood}
