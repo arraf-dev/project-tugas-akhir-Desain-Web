@@ -34,8 +34,10 @@ export default function Navbar() {
 
   return (
     <div className="relative z-30 min-h-[70px] px-3 pt-4 sm:min-h-[78px] sm:px-5">
-      <header className={`mx-auto w-full max-w-6xl rounded-full border border-white/70 bg-surface-card/95 dark:border-white/10 dark:bg-surface-dark-card/95 ${
-        isFloating ? 'fixed inset-x-3 top-4 w-auto sm:inset-x-5' : 'sticky top-4'
+      <header className={`navbar-pill rounded-full border border-white/70 bg-surface-card/95 dark:border-white/10 dark:bg-surface-dark-card/95 ${
+        isFloating
+          ? 'navbar-pill--floating'
+          : 'sticky top-4'
       }`}>
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-2 py-2 sm:gap-4 sm:px-4">
         <Link to="/" className="flex shrink-0 items-center gap-2 text-sm font-bold tracking-tight text-ink-primary dark:text-white sm:gap-3 sm:text-base">

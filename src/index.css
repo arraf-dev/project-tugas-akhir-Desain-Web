@@ -45,6 +45,20 @@
 }
 
 @layer components {
+  .navbar-pill {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  .navbar-pill--floating {
+    position: fixed;
+    top: 1rem;
+    left: 50vw;
+    width: calc(100vw - 2.5rem);
+    transform: translateX(-50%);
+  }
+
   .home-hero {
     position: relative;
     isolation: isolate;
@@ -99,6 +113,10 @@
 }
 
 @media (max-width: 639px) {
+  .navbar-pill--floating {
+    width: calc(100vw - 1.5rem);
+  }
+
   .home-hero {
     margin-top: -106px;
   }
