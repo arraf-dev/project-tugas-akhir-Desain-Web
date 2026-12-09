@@ -38,7 +38,7 @@ const FACILITIES = [
 ]
 
 export default function About() {
-  const { isOpen, statusLabel, hoursLabel } = useOperationalStatus()
+  const { hoursLabel } = useOperationalStatus()
   const aboutImageUrl = resolveAssetUrl('images/about-jawara.webp')
 
   return (

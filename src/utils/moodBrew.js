@@ -19,7 +19,7 @@ export const EMOTION_TO_PREF = {
 }
 
 export const MOOD_TRANSPARENCY_NOTE =
-  'Rekomendasi Mood Brew memetakan kata kunci suasana hati ke karakteristik rasa menu. Anda bebas mengganti preferensi rasa kapan saja.'
+  'Mood Brew memetakan kata kunci suasana hati ke karakteristik rasa menu. Anda bebas mengganti preferensi rasa kapan saja.'
 
 const EMOTION_KEYWORDS = {
   Happy: ['senang', 'bahagia', 'semangat', 'ceria', 'asik', 'asyik', 'seru', 'gembira', 'mantap', 'hepi', 'happy', 'segar', 'panas', 'gerah', 'cerah', 'lulus', 'berhasil'],

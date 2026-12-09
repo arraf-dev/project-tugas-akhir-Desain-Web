@@ -2,13 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { RiCloseLine, RiEqualizerLine, RiSearchLine } from 'react-icons/ri'
 import { useSearchParams } from 'react-router-dom'
 import FloatingPillPagination from '../components/FloatingPillPagination.jsx'
+import MoodBrewPanel from '../components/MoodBrewPanel.jsx'
 import ProductDetailModal from '../components/ProductDetailModal.jsx'
 import { MenuCardSkeleton } from '../components/Skeleton.jsx'
 import { useCart } from '../hooks/useCart.js'
 import { useMenu } from '../hooks/useMenu.js'
 import { formatRupiah } from '../utils/cafeInfo.js'
 import { MENU_CATEGORIES, PRICE_RANGES, filterMenu, resolveAssetUrl } from '../utils/menu.js'
-import { MOOD_PREFERENCES, MOOD_TRANSPARENCY_NOTE, analyzeMood } from '../utils/moodBrew.js'
+import { analyzeMood } from '../utils/moodBrew.js'
 
 function MenuCardImage({ item, className = 'mb-3 aspect-square w-full rounded-lg', fallbackTextClassName = 'px-3 text-center text-xs' }) {
   const [imageError, setImageError] = useState(false)
@@ -232,120 +233,20 @@ export default function Products() {
     setSelectedProduct(menuItem)
   }
 
-  function handleMoodFormSubmit(event) {
-    event.preventDefault()
-    onSubmitMood(moodDraft)
-  }
-
   return (
     <div className="space-y-8">
-      <section
-        aria-label="Rekomendasi Mood Brew"
-        className="rounded-xl border border-ink-muted/20 bg-surface-card p-5 dark:border-white/10 dark:bg-surface-dark-card"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-semibold">Mood Brew</h2>
-          {moodResult && (
-            <button
-              type="button"
-              onClick={onResetMood}
-              className="text-xs font-medium text-brand-secondary underline underline-offset-4"
-            >
-              Reset Mood
-            </button>
-          )}
-        </div>
-
-        <form onSubmit={handleMoodFormSubmit} className="mt-3 flex flex-col gap-2 sm:flex-row">
-          <label htmlFor="products-mood-input" className="sr-only">
-            Lagi ngerasa gimana hari ini?
-          </label>
-          <input
-            id="products-mood-input"
-            type="text"
-            value={moodDraft}
-            onChange={event => setMoodDraft(event.target.value)}
-            placeholder="Lagi ngerasa gimana hari ini? (misal: capek nugas, butuh segar)"
-            className="min-h-11 flex-1 rounded-lg border border-ink-muted/30 bg-surface-card px-3 text-sm dark:border-white/15 dark:bg-surface-dark"
-          />
-          <button
-            type="submit"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-primary px-4 text-sm font-semibold text-white hover:bg-brand-primary/90 dark:bg-brand-secondary dark:text-surface-dark dark:hover:bg-brand-secondary/90"
-          >
-            Analisis Mood
-          </button>
-        </form>
-
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Pilih preferensi rasa">
-          {MOOD_PREFERENCES.map(pref => {
-            const isActive = (filterState.preference || moodResult?.suggestedPref) === pref.key
-            return (
-              <button
-                key={pref.key}
-                type="button"
-                onClick={() => onChangePreference(pref.key)}
-                aria-pressed={isActive}
-                className={`min-h-9 rounded-full border px-3 text-xs font-medium ${
-                  isActive
-                    ? 'border-brand-primary bg-brand-primary text-white dark:border-brand-secondary dark:bg-brand-secondary dark:text-surface-dark'
-                    : 'border-ink-muted/30 hover:bg-brand-secondary/10 dark:border-white/15 dark:hover:bg-white/10'
-                }`}
-              >
-                {pref.label}
-              </button>
-            )
-          })}
-        </div>
-
-        <p className="mt-2 text-xs text-ink-muted dark:text-[#b5a8a0]">{MOOD_TRANSPARENCY_NOTE}</p>
-
-        {moodResult && (
-          <div className="mt-4 space-y-3 border-t border-ink-muted/20 pt-4 dark:border-white/10">
-            <div className="text-sm">
-              {moodResult.inputText && (
-                <p>
-                  Input: <strong>&ldquo;{moodResult.inputText}&rdquo;</strong> · Deteksi emosi:{' '}
-                  <strong>{moodResult.detectedEmotion}</strong>
-                </p>
-              )}
-              {moodResult.suggestedPref ? (
-                <p className="text-ink-muted dark:text-[#b5a8a0]">
-                  Preferensi rasa aktif: <strong className="capitalize">{moodResult.suggestedPref}</strong>
-                </p>
-              ) : (
-                <p className="text-ink-muted dark:text-[#b5a8a0]">
-                  Suasana hati terdeteksi netral. Silakan pilih chip preferensi rasa di atas secara manual.
-                </p>
-              )}
-            </div>
-
-            {recommendedProducts.length > 0 && (
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {recommendedProducts.map(item => (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      onClick={() => onSelectProduct(item)}
-                      className="flex w-full items-center gap-3 rounded-lg border border-ink-muted/25 bg-surface-light p-3 text-left hover:border-brand-secondary hover:bg-brand-secondary/5 dark:border-white/10 dark:bg-surface-dark dark:hover:bg-white/5"
-                    >
-                      <MenuCardImage
-                        item={item}
-                        className="size-16 shrink-0 rounded-md"
-                        fallbackTextClassName="px-1 text-center text-[10px] leading-tight"
-                      />
-                      <div className="flex min-w-0 flex-col items-start">
-                        <span className="text-xs font-semibold text-brand-secondary">{item.category}</span>
-                        <span className="font-semibold">{item.name}</span>
-                        <span className="mt-1 text-sm font-medium text-brand-primary dark:text-brand-secondary">{formatRupiah(item.price)}</span>
-                      </div>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-      </section>
+      <MoodBrewPanel
+        moodDraft={moodDraft}
+        onMoodDraftChange={setMoodDraft}
+        activePreference={filterState.preference}
+        moodResult={moodResult}
+        recommendedProducts={recommendedProducts}
+        onSubmitMood={onSubmitMood}
+        onChangePreference={onChangePreference}
+        onResetMood={onResetMood}
+        onSelectProduct={onSelectProduct}
+        onAddToCart={onAddToCart}
+      />
 
       <section
         aria-label="Pencarian dan filter katalog menu"
